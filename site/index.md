@@ -4,7 +4,7 @@ layout: home
 hero:
   name: R-Dir
   text: 跨平台双栏文件管理器
-  tagline: 基于 Tauri 2 + Rust + React 的资源管理器式文件管理工具——多标签 · 分屏 · QuickJump · 双引擎搜索 · 目录比对同步 · SFTP
+  tagline: 基于 Tauri 2 + Rust + React 的资源管理器式文件管理工具——多标签 · 分屏 · 批量改名 · 树形视图 · 双引擎搜索 · 目录比对同步 · SFTP
   actions:
     - theme: brand
       text: 使用指南
@@ -37,10 +37,13 @@ features:
     details: SFTP 密码 / 密钥双认证 + 连接池；HTTP autoindex 目录；目录一键分享（token、二维码、断点续传）。
   - icon: ↩️
     title: 撤销与剪贴板互操作
-    details: 复制 / 移动 / 重命名 / 删除全部可撤销重做；与系统剪贴板双向互通；同名冲突逐条裁决。
+    details: 复制 / 移动 / 重命名 / 删除全部可撤销重做；与系统剪贴板双向互通（剪切置灰 Windows 语义）；同名冲突逐条裁决；文件占用检测（查看占用进程 + 结束进程）。
   - icon: 🖼️
     title: 预览与归档
-    details: 预览抽屉原图 / GIF、图文浏览模式；右键压缩 zip / tar / tgz，右键解压全格式（GBK 文件名自动修正）。
+    details: 预览抽屉原图 / GIF、图文浏览模式；右键压缩 zip / tar / tgz，右键解压全格式（GBK 文件名自动修正，撞名覆盖确认）。
+  - icon: ✏️
+    title: 批量改名与三种视图
+    details: 规则引擎批量改名（查找替换 / 前后缀 / 编号，预览分页表 + 平台校验）；详情列表 / 大图标 / 树形列表三视图，访达式懒加载树 + 嵌套预览。
   - icon: 🧩
     title: 插件化与自定义
     details: 内置 sftp / http / opener / terminal / cmdrun 插件可启停；快捷键全量自定义；会话恢复 + 标签收藏夹。
