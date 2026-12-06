@@ -9,7 +9,7 @@
 - `site/index.md` — 首页：简介、特性网格、先睹为快
 - `site/guide.md` — 使用指南（迁移自主仓库 `docs/user-guide.md`）
 - `site/shots.md` — 功能演示截图画廊
-- `site/public/shots/` — 演示截图（来自主仓库 `e2e-shots/demo-shots.mjs` 的产物）
+- `site/public/shots/` — 演示截图（主要来自主仓库 `e2e-shots/demo-shots.mjs`；Git / Excel / 原生图标等需真实后端的截图用 `rdir-web` 实拍）
 
 ## 本地开发
 
