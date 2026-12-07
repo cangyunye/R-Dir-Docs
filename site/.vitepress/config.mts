@@ -4,7 +4,7 @@ export default defineConfig({
   lang: "zh-CN",
   title: "R-Dir 使用手册",
   description:
-    "R-Dir——基于 Tauri 2 + Rust + React 的跨平台文件管理器：多标签分屏、QuickJump、双引擎搜索、Git 集成、表格预览、目录比对同步、压缩包查看、SFTP。功能演示与使用说明。",
+    "R-Dir——基于 Tauri 2 + Rust + React 的跨平台文件管理器：多标签分屏、QuickJump、双引擎搜索、Git 集成、表格与 JSON / XML 预览、目录比对同步、压缩包查看、SFTP。功能演示与使用说明。",
   base: "/R-Dir-Docs/",
   head: [["link", { rel: "icon", type: "image/png", href: "/R-Dir-Docs/icon.png" }]],
   themeConfig: {

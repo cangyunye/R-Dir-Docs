@@ -1,7 +1,7 @@
 # Rust File Manager 用户指南
 
 > 面向 Windows 与 macOS 的现代文件管理器：参考 Windows 资源管理器的界面，分屏与搜索参考 VSCode，底层基于 Tauri 2 + Rust。
-> 本指南覆盖到 v0.55.0；逐版本变更见 [CHANGELOG.md](https://github.com/cangyunye/R-Dir/blob/main/CHANGELOG.md)。
+> 本指南覆盖到 v0.58.0；逐版本变更见 [CHANGELOG.md](https://github.com/cangyunye/R-Dir/blob/main/CHANGELOG.md)。
 
 ## 安装与启动
 
@@ -153,7 +153,8 @@ pnpm tauri build   # 产物在 src-tauri/target/release/bundle/
 - **形态**（v0.54）：设置 → 预览 →「展示位置」二选一——**侧边栏**（默认，右侧滑出悬浮拉门，不挤压布局）或**居中大窗**（A4 竖版 210/297 比例，图片按自然宽高比自适应，内容区 clamp 高 88% / 宽 90%，最小宽 320；居中态头部可一键切回侧边）。侧边栏可拖动左缘调宽（280–720px），宽度与展开状态自动记忆；命令面板（`Ctrl/⌘+K`）也有「预览栏（展开 / 收起）」。
 - **按类型预览**：
   - **图片**：大图适配显示；滚轮以光标为中心缩放、拖拽平移、双击切换 100%/适配；GIF 保持动画；>30MB 大图回退为缩略图放大。
-  - **文本**：txt/md/log/ini 之外，代码与数据格式（json/yaml/toml/xml/html/css/sh/py/rs/sql/csv/tsv…）、点文件与约定名（`.gitignore` / `.env` / `.bashrc` / Makefile / Dockerfile / LICENSE…）均可预览（v0.30）；UTF-16（LE/BE）自动识别解码；超过 256KB 渲染前 256KB 并提示（读取上限 2MB）；非 UTF-8 文件会提示。
+  - **文本**：txt/md/log/ini 之外，代码与数据格式（yaml/toml/html/css/sh/py/rs/sql…）、点文件与约定名（`.gitignore` / `.env` / `.bashrc` / Makefile / Dockerfile / LICENSE…）均可预览（v0.30）；UTF-16（LE/BE）自动识别解码；超过 256KB 渲染前 256KB 并提示（读取上限 2MB）；非 UTF-8 文件会提示。
+  - **CSV / TSV / Tab**（v0.56）：统一走表格视图（见下）；**XML**（v0.57）与 **JSON / JSONC**（v0.58）走结构树预览（见下）。
   - **PDF/Office**：doc / ppt 等显示首页缩略图 + 元信息，配合「外部打开」查看全文。**xlsx / xlsm / xlsb / xls / ods 直接出表格**（v0.55，见表格预览）。
   - **压缩包**（v0.54）：zip / tar 系在预览栏内嵌只读浏览（≤16MB），大包转独立窗口。
   - **远程文件**（v0.31.1）：SFTP 文件显示信息卡 + **「下载到本地并打开」**按钮；HTTP 文件提供「在浏览器中打开」；底部「外部打开」对 SFTP 文件标为「下载并打开」。
@@ -169,9 +170,12 @@ pnpm tauri build   # 产物在 src-tauri/target/release/bundle/
 
 注意：预览启用后 `Space` 的语义变为「开/收预览」，列表/图标网格里的空格加选随之让位（未启用预览时行为不变）。
 
-### 表格预览（v0.55）
+### 表格预览（v0.55 / v0.56）
 
-xlsx / xlsm / xlsb / xls / ods 在预览栏、居中大窗或浏览模式内直接渲染为只读表格（calamine 解析，仅表格内容）：
+xlsx / xlsm / xlsb / xls / ods 与 csv / tsv / tab 在预览栏、居中大窗或浏览模式内直接渲染为只读表格：
+
+- **分隔文本**（v0.56）：默认严格 UTF-8（去 BOM），失败自动回退 GBK；兼容 UTF-16 BOM。`.tsv/.tab` 固定 Tab，`.csv` 在前 32 条记录中嗅探逗号 / Tab / 分号 / 竖线；支持引号包裹、字段内换行、`""` 转义与 CRLF。单文件 50MB 守卫，窄表最多 5000 行、宽表按约 20 万单元格折算；状态栏显示实际编码（如 `CSV · GBK`）。
+- **数字外观**：规范整数 / 小数右对齐 + `tabular-nums`；`00123`、`+1`、`1,000`、`12%`、`1e5` 保持左对齐（仅展示，原值 / 复制 / 导出不变）。
 
 - **多工作表页签**：底部页签切换，隐藏表带标记；首行可勾选「首行作表头」。
 - **大表懒加载**：按 500 行窗口加载 + 虚拟滚动，滚动近底自动续载（过滤态暂停续载，避免列表跳动）；列数过多时仅展示前若干列并提示。
@@ -179,6 +183,23 @@ xlsx / xlsm / xlsb / xls / ods 在预览栏、居中大窗或浏览模式内直�
 - **复制为**：右键或工具栏「复制为」支持 CSV / TSV / JSON / YAML / Markdown / HTML 六种格式（CSV 字符串双引号、数字与日期裸值，便于 Excel / 数据库导入）；`Ctrl/⌘+C` 快速复制选区，完成经左下角气泡反馈。
 - **配色**：自带浅 / 深两套固定调色板，默认跟随应用深浅主题；工具栏太阳 / 月亮钮可临时覆盖，覆盖为会话级，应用主题切换即回归跟随。
 - **边框**：透明轨道 + 圆角胶囊滚动条，`scrollbar-gutter: stable` 防过滤时左右抖动。
+
+### 结构化文本预览（XML / JSON，v0.57 / v0.58）
+
+**XML（v0.57）**——xml / xsd / xsl / xslt / xaml / plist / csproj / fsproj / vbproj / vcxproj / props / targets / nuspec / resx / rss / atom / opml / wsdl / xib / storyboard / manifest 等本地文件改为只读结构树（`.svg` 仍走图片、`.html` 仍走文本、`.axml` 不纳入）：
+
+- 元素 / 属性 / 文本片段逐级展开，root + 一级默认展开；属性显示为 `@name="value"` 子行，容器右侧显示子节点数。
+- 搜索标签名 / 属性名 / 属性值 / 文本，命中琥珀高亮并自动展开祖先；「只看节点」隐藏属性与文本；「树 | 源码」切换，源码态逐行高亮并定位解析中断行。
+- 右键复制标签名 / 节点路径 / 文本 / 属性值 / `name=value` / 属性名；↑↓←→ / Home / End 导航。
+- 后端 `xml_outline` 用 quick-xml 流式解析：8MB / 20,000 节点 / 深度 128 / 64 属性每节点上限；畸形 XML 返回已解析部分树 + 行号；不做 DTD 实体展开、不访问网络。
+
+**JSON / JSONC（v0.58）**——本地 .json / .jsonc 改为只读结构树：
+
+- 对象 / 数组逐级展开，26px 行高 + 每层 16px 缩进引导线；键 / 字符串 / 数字 / 布尔 / null 分色，容器右侧显示子项数徽标；默认展开深度 ≤ 2 且子项 ≤ 40 的容器，「展开全部 / 折叠全部」上限 2,000 节点。
+- 搜索键与叶子值（不区分大小写子串）：默认「过滤」只显示命中 + 完整祖先链，命中琥珀高亮，n/m 计数 + 上 / 下跳转；可切「全树高亮」保留完整结构并自动打开命中祖先。树内 `Enter` / `Shift+Enter` 跳命中、`Esc` 清搜索、↑↓←→ / Home / End / PageUp / PageDown 导航；`Ctrl/⌘+F` 或 `/` 聚焦 JSON 搜索（空格仍归应用级预览开关）。
+- 「树形 / 原文」切换：原文为格式化 JSON + 即时语法色（>256KB 截断提示），解析失败回退原始文本 + 错误条（带行列号）；状态栏显示选中 JSONPath，支持复制路径 / key / 值 / 子树；右键菜单复制 key / 值 / 路径 / 格式化子树 / 在原文中查看。
+- 解析用前端 `JSON.parse` + 建树：BOM 剥离，.jsonc 与带注释 / 尾逗号的 .json 走等长 JSONC 清洗（字符串感知，错误位置不漂移）；2MB 前守卫回信息卡；50,000 节点 / 深度 512 上限，超限展示已索引部分并提示。
+- 居中大窗中 JSON 用 4:3 比例，XML 用 4:3；浏览模式沿用更宽的文本白卡。
 
 ## 标签页
 
@@ -392,6 +413,7 @@ R-Dir 有三个互补的比对功能，按「比什么」分层——目录级�
 - 窗格：`⌘/Ctrl+\` 左右分屏、`⌘/Ctrl+J` 上下分屏、`Ctrl+0` 重置比例
 - 视图：`Alt+1/2/3` 详情 / 大图标 / 树形列表、`Ctrl+滚轮` 缩放
 - 预览：`Space` 开/收预览栏（启用后）、`⌘/Ctrl+Shift+E` 图文浏览；浏览模式图片键 `1/2/3/5/6` 适配、`H/V` 翻转、`Ctrl+←/→` 旋转、`−/+` 缩放、`G` 相册面板
+- 结构化预览：JSON 树内 `⌘/Ctrl+F` 或 `/` 搜索、`Enter` / `Shift+Enter` 跳命中、`Esc` 清搜索；XML / JSON 均支持方向键 / Home / End / PageUp / PageDown
 - 搜索：`⌘/Ctrl+F` 文件名、`⌘/Ctrl+Shift+F` 内容
 - 比对：`⌘/Ctrl+Shift+X` 同步比对结果；目录比对 / 批量改名窗口最大化 `⌘/Ctrl+Enter`，文本比较窗口最大化 `F11` / `Ctrl+Shift+F`
 - 全局：`⌘/Ctrl+K` / `⌘/Ctrl+Shift+P` 命令面板、`F1` 快捷键一览、`⌘/Ctrl+,` 设置、`Ctrl+Alt+T` / `⌘+Option+T` 切主题、`Alt+Enter` / `⌘I` 属性栏

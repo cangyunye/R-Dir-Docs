@@ -4,7 +4,7 @@ layout: home
 hero:
   name: R-Dir
   text: 跨平台双栏文件管理器
-  tagline: 基于 Tauri 2 + Rust + React 的资源管理器式文件管理工具——多标签 · 分屏 · Git 集成 · 表格预览 · 批量改名 · 树形视图 · 双引擎搜索 · 压缩包查看 · SFTP
+  tagline: 基于 Tauri 2 + Rust + React 的资源管理器式文件管理工具——多标签 · 分屏 · Git 集成 · 表格 / JSON / XML 预览 · 批量改名 · 树形视图 · 双引擎搜索 · 压缩包查看 · SFTP
   actions:
     - theme: brand
       text: 使用指南
@@ -36,8 +36,8 @@ features:
     title: 比对与同步
     details: 一~三层目录差异比对、同步浏览联动导航、行级文本 diff（多编码）、Git Diff 直接渲染。
   - icon: 📊
-    title: 表格与文档预览
-    details: xlsx / xlsm / xlsb / xls / ods 直接出表格——多工作表、懒加载、搜索 / 密度 / 选区、CSV / TSV / JSON / YAML / Markdown / HTML 六格式复制、浅深双配色；PDF / 图片 / 文本 / 压缩包内嵌预览。
+    title: 表格与结构化预览
+    details: xlsx / xls / CSV / TSV 直接出表格（多工作表、懒加载、搜索 / 密度 / 选区、六格式复制、浅深双配色）；XML / JSON 只读结构树（搜索祖先链、树形 / 原文切换、路径复制）；PDF / 图片 / 文本 / 压缩包内嵌预览。
   - icon: 🌐
     title: 远程与分享
     details: SFTP 密码 / 密钥双认证 + 连接池，建连可取消；HTTP autoindex 目录；SMB / NFS 直连；目录一键分享（token、二维码、断点续传）。
