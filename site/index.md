@@ -22,7 +22,7 @@ hero:
 features:
   - icon: 🗂️
     title: 多标签页与分屏
-    details: 彩色标签、拖拽排序、双击重命名、快速切换筛选（Ctrl+Shift+L）、拖拽到标签追加标记；VSCode 式左右 / 上下 / 四宫格分屏，本地跨窗格拖拽默认剪切移动（Option/Alt 复制），本地 ↔ SFTP 自动上传/下载。
+    details: 彩色标签、拖拽排序、双击重命名、快速切换筛选（Ctrl+Shift+L）、拖拽到标签追加标记；VSCode 式左右 / 上下 / 四宫格分屏与窗格边缘吸附停靠（v0.73，拖窗格头到目标内容区四边即可新分屏，带半窗预览），本地跨窗格拖拽默认剪切移动（Option/Alt 复制），本地 ↔ SFTP 自动上传/下载。
   - icon: ⌨️
     title: QuickJump 快速定位
     details: 列表聚焦时键入即弹出 fzf 式模糊匹配浮层，实时高亮、驱动列表滚动定位，回车直达。
